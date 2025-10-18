@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negie Bird</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="An enhanced Flappy Bird game with beautiful graphics, animations, and smooth gameplay.">
+</head>
+<body>
+  <!-- Main Menu -->
+  <div id="mainMenu" class="menu-screen">
+    <div class="menu-content">
+      <h1 class="game-title">🐦 Negie Bird</h1>
+      <div class="menu-section">
+        <h2>Welcome, Player!</h2>
+        <div class="profile-setup">
+          <div class="input-group">
+            <label for="playerName">Enter your name:</label>
+            <input type="text" id="playerName" placeholder="Your awesome name" maxlength="20">
+          </div>
+          <div class="avatar-selection">
+            <label>Choose your bird:</label>
+            <div class="avatar-grid">
+              <div class="avatar-option" data-avatar="1">🐦</div>
+              <div class="avatar-option" data-avatar="2">🦅</div>
+              <div class="avatar-option" data-avatar="3">🦜</div>
+              <div class="avatar-option" data-avatar="4">🦆</div>
+              <div class="avatar-option" data-avatar="5">🐧</div>
+              <div class="avatar-option" data-avatar="6">🦉</div>
+            </div>
+          </div>
+          <div class="custom-image-section">
+            <label>Or upload your own image:</label>
+            <div class="image-upload-container">
+              <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+              <button id="uploadButton" class="upload-btn">📷 Upload Image</button>
+              <div id="imagePreview" class="image-preview"></div>
+              <button id="removeImage" class="remove-btn hidden">❌ Remove</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-buttons">
+          <button id="startGame" class="menu-btn primary">Start Game</button>
+          <button id="showLeaderboard" class="menu-btn secondary">Leaderboard</button>
+          <button id="showSettings" class="menu-btn secondary">Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Container -->
+  <div id="gameContainer" class="hidden">
+    <div id="score">0</div>
+    <canvas id="gameCanvas" width="400" height="500"></canvas>
+    <div id="instructions">
+      <p>Press SPACE or Click to Flap!</p>
+      <p>Mobile: Tap to play</p>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboardModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>🏆 Leaderboard</h2>
+      <div id="leaderboardList"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>⚙️ Settings</h2>
+      <div class="settings-content">
+        <div class="setting-item">
+          <label>Sound Effects:</label>
+          <input type="checkbox" id="soundToggle" checked>
+        </div>
+        <div class="setting-item">
+          <label>Difficulty:</label>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Theme:</label>
+          <select id="themeSelect">
+            <option value="day" selected>Day</option>
+            <option value="night">Night</option>
+            <option value="sunset">Sunset</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
